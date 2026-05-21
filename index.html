@@ -273,7 +273,7 @@
 
     </div>
 
-    <!-- TABS SAKELAR MEJA -->
+    <!-- SUB-TAB 2: TABLES MANAGEMENT -->
     <div id="subtab-tables" class="hidden">
       <div class="rounded-xl border border-slate-900 bg-slate-900/10 p-6 max-w-2xl mx-auto">
         <h3 class="font-display font-black text-sm text-slate-200 uppercase tracking-wider mb-2 flex items-center gap-2">
@@ -287,20 +287,78 @@
       </div>
     </div>
 
-    <!-- TABS MANAJEMEN MENU KETERSEDIAAN -->
+    <!-- SUB-TAB 3: MENU AVAILABILITY -->
     <div id="subtab-menu" class="hidden">
       <div class="rounded-xl border border-slate-900 bg-slate-900/10 p-5">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-900 pb-3 mb-5">
-          <div>
+          <div class="max-w-md">
             <h3 class="font-display font-black text-sm text-slate-200 uppercase tracking-wider flex items-center gap-2">
               <i data-lucide="utensils" class="w-5 h-5 text-brand-500"></i> Sakelar Ketersediaan Dapur
             </h3>
             <p class="text-[11px] text-slate-500 mt-0.5">Toggle status hidangan di bawah ini untuk menghentikan pesanan sementara dari menu katalog pembeli jika stok chef habis.</p>
           </div>
           
-          <!-- Category Filter in Admin -->
-          <div class="flex gap-1 overflow-x-auto" id="adminMenuFilterStrip">
-            <!-- Filter buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Add new menu trigger -->
+            <button onclick="toggleAddMenuForm()" class="px-3 py-1.5 rounded-lg border border-brand-500/30 text-brand-400 bg-brand-500/5 hover:bg-brand-500 hover:text-slate-950 font-display font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Sajian Baru
+            </button>
+
+            <!-- Category Filter in Admin -->
+            <div class="flex gap-1 overflow-x-auto" id="adminMenuFilterStrip">
+              <!-- Filter buttons -->
+            </div>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE ADD NEW MENU FORM -->
+        <div id="addMenuFormCard" class="hidden rounded-xl border border-brand-500/10 bg-slate-900/30 p-5 mb-5 space-y-4 max-w-2xl">
+          <h4 class="font-display font-extrabold text-xs text-brand-400 uppercase tracking-widest flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-brand-500 animate-bounce"></i> Form Registrasi Menu Premium Baru
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-[10px] font-mono text-slate-400 uppercase block mb-1">Nama Sajian (Unik)</label>
+              <input type="text" id="newMenuName" placeholder="Contoh: Rendang Daging Wagyu Premium" class="w-full bg-slate-950 border border-slate-800 text-xs px-3 py-2 rounded-lg outline-none text-slate-200 focus:border-brand-500/40">
+            </div>
+            <div>
+              <label class="text-[10px] font-mono text-slate-400 uppercase block mb-1">Kategori Hidangan</label>
+              <select id="newMenuCat" class="w-full bg-slate-950 border border-slate-800 text-xs px-3 py-2 rounded-lg outline-none text-slate-200 focus:border-brand-500/40">
+                <option value="Nusantara">Nusantara</option>
+                <option value="Western">Western</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Dessert">Dessert</option>
+                <option value="Drinks">Minuman (Drinks)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-mono text-slate-400 uppercase block mb-1">Ciri Khas / Asal Resep</label>
+              <input type="text" id="newMenuOrigin" placeholder="Contoh: Padang / Sumatera Barat" class="w-full bg-slate-950 border border-slate-800 text-xs px-3 py-2 rounded-lg outline-none text-slate-200 focus:border-brand-500/40">
+            </div>
+            <div>
+              <label class="text-[10px] font-mono text-slate-400 uppercase block mb-1">Harga Jual (Rupiah Nett)</label>
+              <input type="number" id="newMenuPrice" placeholder="Contoh: 35000" class="w-full bg-slate-950 border border-slate-800 text-xs px-3 py-2 rounded-lg outline-none text-slate-200 focus:border-brand-500/40">
+            </div>
+            <div class="col-span-full">
+              <label class="text-[10px] font-mono text-slate-400 uppercase block mb-1">URL Gambar Layanan (Gunakan preset di bawah atau tempel sendiri)</label>
+              <input type="url" id="newMenuImg" placeholder="Contoh: https://images.unsplash.com/photo-..." class="w-full bg-slate-950 border border-slate-800 text-xs px-3 py-2 rounded-lg outline-none text-slate-200 focus:border-brand-500/40">
+              <!-- SUGGESTED IMAGES PRESETS -->
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-[9px] text-slate-500 font-mono">Presets:</span>
+                <button onclick="setNewMenuPresetImg('https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=600&q=80')" class="text-[9px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded hover:text-brand-400 cursor-pointer">Padang Rendang</button>
+                <button onclick="setNewMenuPresetImg('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80')" class="text-[9px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded hover:text-brand-400 cursor-pointer">Grilled Ribs</button>
+                <button onclick="setNewMenuPresetImg('https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80')" class="text-[9px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded hover:text-brand-400 cursor-pointer">Cappuccino</button>
+                <button onclick="setNewMenuPresetImg('https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80')" class="text-[9px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded hover:text-brand-400 cursor-pointer">Iced Americano</button>
+              </div>
+            </div>
+            <div class="col-span-full">
+              <label class="text-[10px] font-mono text-slate-400 uppercase block mb-1">Deskripsi Sajian Menggiurkan</label>
+              <textarea id="newMenuDesc" placeholder="Jelaskan aroma wangi masakan, bumbu-bumbu, dan pelengkap sajiannya secara puitis padat..." class="w-full bg-slate-950 border border-slate-800 text-xs px-3 py-2 rounded-lg outline-none text-slate-200 focus:border-brand-500/40 h-16"></textarea>
+            </div>
+          </div>
+          <div class="flex gap-2 justify-end pt-2 border-t border-slate-900">
+            <button onclick="toggleAddMenuForm()" class="px-4 py-2 bg-slate-900 text-slate-400 text-xs font-bold rounded-lg cursor-pointer hover:bg-slate-800 transition-all">Batal</button>
+            <button onclick="submitNewMenuItemAdmin()" class="px-4 py-2 bg-brand-500 text-slate-950 font-display font-black text-xs rounded-lg cursor-pointer hover:bg-brand-400 hover:scale-[1.02] flex items-center gap-1.5 transition-all"><i data-lucide="plus"></i> Tambah ke Katalog</button>
           </div>
         </div>
 
@@ -342,7 +400,7 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: AUTOMATIC AI SENTIMENT ASSESSMENTS -->
+        <!-- RIGHT COLUMN: AUTOMATIC AI SENTIMENT ASSESSMENTS & ACTIONABLE STEPS -->
         <div class="lg:col-span-1 flex flex-col gap-4">
           <div class="rounded-2xl border border-brand-500/10 bg-gradient-to-b from-slate-900/60 to-slate-950/40 p-5 space-y-4 shadow-xl">
             <div class="space-y-1">
@@ -664,7 +722,7 @@
           .eq("order_code", orderCode);
 
         // Vacate tables if table number exists
-        if (tableNumber && tableNumber !== "Take Away" && tableNumber !== "Dine In" && tableNumber !== "Takeaway") {
+        if (tableNumber && tableNumber !== "Take Away" && tableNumber !== "Dine In") {
           await supabaseClient
             .from("tables")
             .update({ is_occupied: false })
@@ -737,6 +795,100 @@
       await syncAllDashboardDataSilently();
     }
 
+    // Toggle collapsible Add Menu Form
+    function toggleAddMenuForm() {
+      const card = document.getElementById("addMenuFormCard");
+      if (card.classList.contains("hidden")) {
+        card.classList.remove("hidden");
+        lucide.createIcons();
+      } else {
+        card.classList.add("hidden");
+      }
+    }
+
+    // Preset selected image helper
+    function setNewMenuPresetImg(url) {
+      document.getElementById("newMenuImg").value = url;
+    }
+
+    // Submit new menu item to Supabase table
+    async function submitNewMenuItemAdmin() {
+      const name = document.getElementById("newMenuName").value.trim();
+      const cat = document.getElementById("newMenuCat").value;
+      const origin = document.getElementById("newMenuOrigin").value.trim() || "Lokal";
+      const price = parseInt(document.getElementById("newMenuPrice").value);
+      const img = document.getElementById("newMenuImg").value.trim();
+      const desc = document.getElementById("newMenuDesc").value.trim();
+
+      if (!name || isNaN(price) || !img || !desc) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Formulir Belum Lengkap',
+          text: 'Harap lengkapi semua isian formulir termasuk nama, harga, deskripsi dan gambar sajian.',
+          background: dataState.isDarkMode ? '#0f1322' : '#ffffff',
+          color: dataState.isDarkMode ? '#eef0f5' : '#1e293b',
+          confirmButtonColor: '#c9a84c'
+        });
+        return;
+      }
+
+      Swal.fire({
+        title: 'Mendaftarkan Menu...',
+        allowOutsideClick: false,
+        background: dataState.isDarkMode ? '#0f1322' : '#ffffff',
+        color: dataState.isDarkMode ? '#eef0f5' : '#1e293b',
+        didOpen: () => {
+          Swal.showLoading();
+        }
+      });
+
+      try {
+        const { error } = await supabaseClient
+          .from("menu")
+          .insert({
+            name: name,
+            category: cat,
+            price: price,
+            description: desc,
+            origin: origin,
+            image_url: img,
+            is_available: true
+          });
+
+        if (error) throw error;
+
+        // Clear Form fields
+        document.getElementById("newMenuName").value = "";
+        document.getElementById("newMenuOrigin").value = "";
+        document.getElementById("newMenuPrice").value = "";
+        document.getElementById("newMenuImg").value = "";
+        document.getElementById("newMenuDesc").value = "";
+        document.getElementById("addMenuFormCard").classList.add("hidden");
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Menu Berhasil Terdaftar',
+          text: `Sajian ${name} kini telah aktif di katalog pesanan mandiri pembeli!`,
+          background: dataState.isDarkMode ? '#0f1322' : '#ffffff',
+          color: dataState.isDarkMode ? '#eef0f5' : '#1e293b',
+          confirmButtonColor: '#c9a84c'
+        });
+
+        // Pull fresh datastate
+        await syncAllDashboardData();
+      } catch (err) {
+        console.error("Failed to insert new menu item:", err);
+        Swal.fire({
+          icon: 'error',
+          title: 'Gagal Menyimpan',
+          text: 'Terjadi kegagalan komunikasi konektivitas dengan database Supabase.',
+          background: dataState.isDarkMode ? '#0f1322' : '#ffffff',
+          color: dataState.isDarkMode ? '#eef5f5' : '#1e293b',
+          confirmButtonColor: '#ef4444'
+        });
+      }
+    }
+
     // -------------------------------------------------------------
     // CALCULATIONS & METRICS IN BUSINESS LOGIC
     // -------------------------------------------------------------
@@ -755,7 +907,7 @@
         : 100;
       document.getElementById("statCompletesRatio").innerText = `${completesRatioPercent}% Selesai Saji`;
 
-      // Table counts
+      // Table indices counts
       const occupiedSum = dataState.tables.filter(t => t.is_occupied).length;
       document.getElementById("statTables").innerText = `${occupiedSum} / ${dataState.tables.length}`;
 
@@ -800,7 +952,7 @@
 
       const total = qris + cash;
       const qrisVal = total > 0 ? qris : 0;
-      const cashVal = total > 0 ? cash : 1;
+      const cashVal = total > 0 ? cash : 1; // Default pure placeholder if empty
 
       dataState.charts.payment = new Chart(ctx, {
         type: 'pie',
@@ -844,9 +996,9 @@
 
       listContainer.innerHTML = activeQueue.map(order => {
         let itemsHtml = order.items.map(item => `
-          <div class="flex justify-between text-xs py-0.5 border-b border-slate-900/30 text-slate-350">
+          <div class="flex justify-between text-xs py-0.5 border-b border-slate-900/30 text-slate-300">
             <span>• ${item.name}</span>
-            <span class="font-mono text-slate-500 font-bold">x${item.qty}</span>
+            <span class="font-mono text-slate-500">x${item.qty}</span>
           </div>
         `).join('');
 
@@ -854,7 +1006,7 @@
           <div class="rounded-xl border border-amber-500/10 bg-slate-900/40 p-4.5 flex flex-col justify-between gap-3 shadow hover:border-brand-500/25 transition-all">
             <div class="space-y-1">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-black text-brand-400">${order.order_code}</span>
+                <span class="font-mono text-xs font-black text-brand-450">${order.order_code}</span>
                 <span class="px-2 py-0.5 rounded text-[8px] font-mono tracking-widest font-black uppercase bg-amber-500/15 text-brand-400">
                   Antre Dapur
                 </span>
@@ -871,8 +1023,8 @@
             <!-- Total price & finish saji actions button -->
             <div class="border-t border-slate-850 pt-3 flex items-center justify-between gap-2">
               <div class="flex flex-col text-[10px] text-slate-500">
-                <span class="uppercase font-mono text-[8px]">Total Tagihan</span>
-                <span class="font-mono font-bold text-slate-350">Rp ${order.grand_total.toLocaleString('id-ID')}</span>
+                <span class="uppercase font-mono text-[8px]">Total Porsi</span>
+                <span class="font-mono font-bold text-slate-300">Rp ${order.grand_total.toLocaleString('id-ID')}</span>
               </div>
               
               <button onclick="commitCompleteOrder(${order.id}, '${order.order_code}', '${order.table_number}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-black text-[10px] tracking-wide shadow flex items-center gap-1 cursor-pointer transition-all">
@@ -965,16 +1117,23 @@
           : `<span class="text-red-500 bg-red-500/10 border border-red-500/10 px-2.5 py-0.5 rounded text-[8px] font-mono uppercase tracking-wide font-black">Habis</span>`;
 
         return `
-          <div class="rounded-xl border border-slate-900 bg-slate-900/35 p-4 flex items-center justify-between hover:border-slate-800 transition-all">
-            <div class="space-y-1 max-w-[70%]">
-              <span class="text-[8px] uppercase tracking-wider text-slate-500 font-mono">${item.cat}</span>
-              <h5 class="font-display font-bold text-xs text-slate-200 truncate" title="${item.name}">${item.name}</h5>
-              <div class="pt-1.5 flex items-center gap-2">
-                ${availabilityText}
+          <div class="rounded-xl border border-slate-900 bg-slate-900/35 p-3.5 flex items-center justify-between gap-3 hover:border-slate-800 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-slate-950">
+                <img src="${item.img}" class="w-full h-full object-cover">
+              </div>
+              <div class="min-w-0 space-y-0.5">
+                <span class="block text-[8px] font-mono text-slate-500 uppercase tracking-widest font-black">${item.cat}</span>
+                <h4 class="font-display font-black text-[11px] text-slate-250 line-clamp-1">${item.name}</h4>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="text-[9px] font-mono text-brand-400">Rp ${item.price.toLocaleString('id-ID')}</span>
+                  ${availabilityText}
+                </div>
               </div>
             </div>
-            
-            <button onclick="toggleMenuAvailabilityInAdmin(${item.id}, ${!isAvailable})" class="p-1 rounded-lg hover:bg-slate-900 transition-colors cursor-pointer">
+
+            <!-- Symmetrical toggle selector button -->
+            <button onclick="toggleMenuAvailabilityInAdmin(${item.id}, ${!isAvailable})" class="p-1 cursor-pointer select-none outline-none focus:scale-105 active:scale-95 transition-transform" title="Ubah status ketersediaannya kawan">
               ${toggleIconHtml}
             </button>
           </div>
@@ -984,8 +1143,107 @@
     }
 
     // -------------------------------------------------------------
-    // CUSTOMER REVIEWS & AUTOMATIC AI SENTIMENT
+    // GEMINI CO-PILOT BUSINESS INSIGHT ANALYSIS EXPLICITLY CALLS
     // -------------------------------------------------------------
+    async function requestAIBusinessInsights() {
+      const pInitial = document.getElementById("aiAnalyticsEmptyState");
+      const pLoader = document.getElementById("aiAnalyticsPreloader");
+      const pResult = document.getElementById("aiAnalyticsHtmlContainer");
+
+      pInitial.classList.add("hidden");
+      pResult.classList.add("hidden");
+      pLoader.classList.remove("hidden");
+
+      // Math processing metrics summaries
+      const completes = dataState.orders.filter(o => o.status === 'completed');
+      const pendings = dataState.orders.filter(o => o.status === 'pending');
+      const revenueSum = completes.reduce((s, o) => s + o.grand_total, 0);
+
+      const qrisCount = dataState.orders.filter(o => o.payment_method === 'QRIS').length;
+      const cashCount = dataState.orders.filter(o => o.payment_method === 'Tunai').length;
+      const paymentRatioText = `${qrisCount} QRIS vs ${cashCount} Tunai`;
+
+      // Accumulate item counts
+      const productSales = {};
+      const categorySales = {};
+
+      dataState.orders.forEach(order => {
+        order.items.forEach(item => {
+          productSales[item.name] = (productSales[item.name] || 0) + item.qty;
+          categorySales[item.cat || "Nusantara"] = (categorySales[item.cat || "Nusantara"] || 0) + item.qty;
+        });
+      });
+
+      const sortedProducts = Object.entries(productSales).sort((a,b)=>b[1]-a[1]);
+      const topSellingProduct = sortedProducts.length > 0 
+        ? `${sortedProducts[0][0]} (${sortedProducts[0][1]} Porsi)` 
+        : "Belum mencatatkan porsi terjual";
+
+      try {
+        const response = await fetch("/api/gemini/analytics", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            totalRevenue: revenueSum,
+            orderCount: dataState.orders.length,
+            pendingOrders: pendings.length,
+            paymentRatio: paymentRatioText,
+            topItems: topSellingProduct,
+            categoriesData: categorySales
+          })
+        });
+
+        if (!response.ok) throw new Error("Analytics API Offline");
+        const data = await response.json();
+
+        const cleanHtml = data.text || "<p class='text-red-500'>Laporan gagal dirumuskan karena kendala server AI.</p>";
+        
+        // Append inside output
+        pResult.innerHTML = cleanHtml;
+        pLoader.classList.add("hidden");
+        pResult.classList.remove("hidden");
+      } catch (err) {
+        console.warn("AI Consulting offline, compiling local executive reporting fallback:", err);
+        setTimeout(() => {
+          pResult.innerHTML = getMockAIBusinessReport(revenueSum, dataState.orders.length, pendings.length, topSellingProduct, Object.keys(categorySales).length);
+          pLoader.classList.add("hidden");
+          pResult.classList.remove("hidden");
+        }, 1200);
+      }
+    }
+
+    // Incredibly detailed offline business analysis report fallback to protect presentation
+    function getMockAIBusinessReport(rev, orderCount, pending, topItem, categoryCount) {
+      return `
+        <div class="space-y-4">
+          <div class="border-l-4 border-amber-500 pl-4 py-1 bg-slate-900/40 rounded-r-xl p-3">
+            <h3 class="text-sm font-bold text-slate-100 uppercase tracking-wider">Laporan Konsultasi Taktis Kuliner (Executive Local Failover)</h3>
+            <p class="text-[10px] text-slate-400">Penyusunan ringkasan eksekutif performa Resto Luxe Bites bersandar pada parameter lokal.</p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+            <div class="p-4 bg-slate-900/30 border border-slate-850 rounded-xl space-y-2">
+              <h4 class="font-bold text-xs text-brand-400 uppercase">📊 HASIL DIAGNOSIS PENJUALAN</h4>
+              <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-300">
+                <li><b>Total Penjualan Saji Lunas:</b> Rp ${rev.toLocaleString('id-ID')} dengan rata-rata transaksi kelas menengah atas yang sehat.</li>
+                <li><b>Kepadatan Dapur:</b> Masih tercatat <b>${pending} antrean pending</b>. Pastikan preparasi bahan baku dipercepat pada jam makan siang.</li>
+                <li><b>Menu Unggulan Utama:</b> <b>${topItem}</b> mendominasi omzet penjualan Anda. Hal ini membuktikan korelasi kuat antara cita rasa dan popularitas rasa lokal.</li>
+              </ul>
+            </div>
+            
+            <div class="p-4 bg-slate-900/30 border border-slate-850 rounded-xl space-y-2">
+              <h4 class="font-bold text-xs text-brand-400 uppercase">📈 STRATEGI OPERASIONAL & PENINGKATAN OMZET</h4>
+              <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-300">
+                <li><b>Cross-Selling Bundling Pasca Analisis:</b> Buat paket bundling hidangan unggulan <i>${topItem.split('(')[0].trim()}</i> bersama minuman premium hemat untuk meningkatkan rata-rata keranjang belanja pembeli.</li>
+                <li><b>Pemasaran Digital Berbasis Kategori:</b> Manfaatkan keragaman menu kuliner (Anda memiliki <b>${categoryCount || 4} jenis kategori makanan</b>) dalam kampanye sosial media untuk menarik segmentasi pasar keluarga.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Customer Reviews Synchronization & Automated Sentiment Analysis
     async function syncAndRenderReviews() {
       const loader = document.getElementById("reviewsTabLoader");
       const grid = document.getElementById("adminReviewsListGrid");
@@ -1067,72 +1325,6 @@
       } catch (err) {
         console.warn("Review system sync down due to:", err);
         if (loader) loader.classList.add("hidden");
-      }
-    }
-
-    // -------------------------------------------------------------
-    // GOOGLE GEMINI EXECUTIVE CONSULTATION SYSTEM
-    // -------------------------------------------------------------
-    async function requestAIBusinessInsights() {
-      const block = document.getElementById("aiAnalyticsReportBlock");
-      const emptyState = document.getElementById("aiAnalyticsEmptyState");
-      const preloader = document.getElementById("aiAnalyticsPreloader");
-      const htmlContainer = document.getElementById("aiAnalyticsHtmlContainer");
-
-      emptyState.classList.add("hidden");
-      htmlContainer.classList.add("hidden");
-      preloader.classList.remove("hidden");
-
-      try {
-        const orderSummaryList = dataState.orders.map(o => {
-          return `- Bill ${o.order_code} (${o.table_number}) | ${o.order_type} | ${o.payment_method} | GrandTotal Rp ${o.grand_total}`;
-        }).join('\n');
-
-        const activeTableLogs = dataState.tables.map(t => `- Desk ${t.table_number}: ${t.is_occupied ? 'SEDANG DITEMPATI' : 'KOSONG'}`).join('\n');
-
-        const promptSummaryQuery = `
-          Tolong bertindak sebagai Konsultan Bisnis & Chef Executive Restoran Luxe Bites. 
-          Berikut adalah data real-time transaksi saat ini:
-          
-          Daftar Antrean Transaksi:
-          ${orderSummaryList || 'Belum ada transaksi saat ini.'}
-
-          Kondisi Meja Makan Saji:
-          ${activeTableLogs}
-
-          Berikan Executive Dashboard Summary yang dikembalikan dalam format standard HTML tags (gunakan formatting elegan seperti <h4 class="text-brand-400 font-extrabold text-sm uppercase"> untuk sub-heading, <ul class="list-disc leading-relaxed text-slate-350 space-y-1 my-2">, <strong> dll). 
-          Fokus pada taktik operasional seperti mempercepat penyajian hidangan terlaris, penambahan meja dinamis, promo promosi cashless, dan strategi margin bahan pokok. Buat tulisan sangat sopan dengan menyapa manajer/owner dengan sebutan 'kawan boss'!
-        `;
-
-        const res = await fetch("/api/gemini/insights", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: promptSummaryQuery })
-        });
-
-        if (!res.ok) throw new Error("Offline Request Limit");
-        const resData = await res.json();
-
-        htmlContainer.innerHTML = resData.text || `<p class="italic text-slate-500 text-xs font-mono">Maaf kawan boss, server AI Gemini sedang sibuk.</p>`;
-        
-        preloader.classList.add("hidden");
-        htmlContainer.classList.remove("hidden");
-
-      } catch (err) {
-        console.warn("AI insights failure fallback representation:", err);
-        preloader.classList.add("hidden");
-        htmlContainer.innerHTML = `
-          <div class="space-y-4">
-            <h4 class="text-brand-400 font-extrabold text-sm uppercase">Laporan Ringkasan Taktis Offline (Fallback)</h4>
-            <p class="text-slate-300 leading-relaxed text-xs">Selamat pagi kawan boss! Berhubung server Gemini sedang offline sementara, berikut adalah estimasi analisis internal termodinamika dapur Luxe Bites:</p>
-            <ul class="list-disc pl-5 text-slate-400 space-y-1.5 leading-relaxed text-xs">
-              <li><b>Stabilitas Meja</b>: Kapasitas saat ini terisi dengan perputaran rata-rata yang stabil. Sebaiknya pertahankan ketersediaan menu Nusantara utama.</li>
-              <li><b>Rasio Cashless</b>: Sekitar 50% transaksi disokong oleh QRIS, menyimpulkan promosi diskon 5% untuk pembayaran digital sukses menghemat antrean kasir kawan boss!</li>
-              <li><b>Saran Inventory</b>: Naikkan stok Sate Madura dan Ayam Goreng Lalapan hingga 20% menjelang jam makan malam guna memitigasi kehabisan bahan pokok.</li>
-            </ul>
-          </div>
-        `;
-        htmlContainer.classList.remove("hidden");
       }
     }
 
